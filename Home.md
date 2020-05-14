@@ -2,13 +2,13 @@
 
 **TODO** Short description
 
-## Arhitecture
+## Architecture
 
 parts of solution: snap and adapter
 
 [[/images/metamask-polkadot-snap.png|Arhitecture overview]]
 
-**TODO** Arhitecture overview
+**TODO** Architecture overview
 
 account generation
 
@@ -25,9 +25,9 @@ account generation
   setConfiguration(configuration: SnapConfig):Promise<void>
   ```
 
-  Configures snap for specific network. It is possible to send custom configuration or select one from set of predefined configurations by defining specific `networkName`.
+  Configures snap for the specific network. It is possible to send custom configuration or select one from a set of predefined configurations by defining specific `networkName`.
 
-  Currently there are two predefined configurations for _kusama_ and _westend_ networks. If selecting predefined configuration only `networkName` field is required.
+  Currently, there are two predefined configurations for _kusama_ and _westend_ networks. If selecting a predefined configuration only `networkName` field is required.
 
   ```ts
   interface SnapConfig {
@@ -38,7 +38,7 @@ account generation
   }
   ```
 
-  It is also possible to choose predefined configuration and only change some specific property. In example `SnapConfig` below we selected predefined configuration for _kusama_ network and only changed URL for RPC endpoint (`wsRpcUrl`), all other properties will be same as in predefined configuration for _kusama_ network.
+  It is also possible to choose a predefined configuration and only change some specific properties. In the example `SnapConfig` below we selected predefined configuration for _kusama_ network and only changed URL for RPC endpoint (`wsRpcUrl`), all other properties will be same as in predefined configuration for _kusama_ network.
 
   ```ts
   {
@@ -62,7 +62,7 @@ account generation
   addPolkadotAsset(): Promise<void>
   ```
 
-  Adds polkadot asset (token) to metamask based on current selected network and generated account.
+  Adds Polkadot asset (token) to Metamask based on currently selected network and generated account.
 
 </details>
 
@@ -79,7 +79,7 @@ account generation
     getLatestBlock(): Promise<BlockInfo>
   ```
 
-  Returns basic info on latest included block, block hash and block number, as `BlockInfo`.
+  Returns basic info on the latest included block. Info contains block hash and block number, as `BlockInfo`.
 
   ```ts
   interface BlockInfo {
@@ -103,7 +103,7 @@ account generation
   getPublicKey(): Promise<string>
   ```
 
-  Returns public key for generated account.
+  Returns the public key for the generated account.
 
 </details>
 
@@ -120,7 +120,7 @@ account generation
   getBalance(): Promise<string>
   ```
 
-  Returns balance for generated account.
+  Returns balance for the generated account.
 
 </details>
 
@@ -147,7 +147,7 @@ account generation
 
 ### Transaction
 
-Sending transaction is a three step process (generate payload, generate signature, send transaction). `InjectedSigner` is used to generate signature for payload [as shown in Arhitecture overview TODO](). For example of sending transaction [see ...TODO]()
+Sending transaction is a three-step process (generate payload, generate signature, send transaction). `InjectedSigner` is used to generate a signature for payload [as shown in Architecture overview](#arhitecture). For showcase of sending transaction see [example code](#metamask-snap-API-example:-send-transaction)
 
 <!--- generateTransactionPayload -->
 <details>
@@ -160,9 +160,9 @@ Sending transaction is a three step process (generate payload, generate signatur
   generateTransactionPayload(amount: string | number, to: string): Promise<TxPayload>
   ```
 
-  Generates transaction payload for sending `amount` of units to address `to`. 
+  Generates transaction payload for sending `amount` of units to address `to`.
   
-  Unit is always defined with current [configuration](#api) (e.g. if _kusama_ predefined configuration is selected than `amount` defines quantity of KSM tokens that are beeing sent).
+  Unit is always defined with current [configuration](#api) (e.g. if _kusama_ predefined configuration is selected then `amount` defines the quantity of KSM tokens that are being sent).
 
 </details>
 
@@ -179,6 +179,7 @@ Sending transaction is a three step process (generate payload, generate signatur
   send(signature: string, txPayload: TxPayload): Promise<string>
   ```
 
+  Sends transaction defined with `txPayload` and `signature`. See [example code](#metamask-snap-API-example:-send-transaction) for creating and sending transaction
 
 </details>
 
@@ -195,13 +196,15 @@ Sending transaction is a three step process (generate payload, generate signatur
   getAllTransactions(address?: string): Promise<unknown>
   ```
 
+  Returns historic data about transactions for provided `address` or for a generated account if `address` is omitted. Data is retrieved from [Polkascan API](https://polkascan.io/).
+
 </details>
 
 ---
 
 ### Event API
 
-To use event API, first it must be fetched by calling and awaiting `async` function `getEventApi`.
+To use event API, first, it must be fetched by calling and awaiting `async` function `getEventApi`.
 
 <!--- getEventApi -->
 <details>
@@ -225,7 +228,7 @@ Resolved `PolkadotApi` defines methods for subscribing on specific Polkadot even
 subscribeToBalance(callback: PolkadotEventCallback): void
 ```
 
-Subscribe to balance changes for generated account. Provided `callback` will be called on balance change with `string` argument representing new balance.
+Subscribe to balance changes for the generated account. Provided `callback` will be called on balance change with `string` argument representing new balance.
 
 ---
 
@@ -233,7 +236,7 @@ Subscribe to balance changes for generated account. Provided `callback` will be 
 unsubscribeFromBalance(callback: PolkadotEventCallback): void
 ```
 
-Unsuscribe specific `callback`, provided as argument, from beeing invoked on balance change.
+Unsubscribe specific `callback`, provided as an argument, from being invoked on balance change.
 
 ---
 
@@ -241,7 +244,7 @@ Unsuscribe specific `callback`, provided as argument, from beeing invoked on bal
 unsubscribeAllFromBalance(): void
 ```
 
-Unsuscribe all registered callbacks listening on balance change.
+Unsubscribe all registered callbacks listening on balance change.
 
 ---
 
@@ -249,7 +252,7 @@ Unsuscribe all registered callbacks listening on balance change.
 subscribeToTxStatus(hash: HexHash, onIncluded: TxEventCallback, onFinalized?: TxEventCallback): void
 ```
 
-Subscribe callbacks to transaction statuses `inBlock` ( _onIncluded_ ) and `onFinalized` ( _onFinalized_ ). Transaction hash is provided as hex string. Second callback for _onFinalized_ status can be omited.
+Subscribe callbacks to transaction statuses `inBlock` ( _onIncluded_ ) and `onFinalized` ( _onFinalized_ ). Transaction hash is provided as a hex string. The second callback for _onFinalized_ status can be omitted.
 
 ## Integration
 
@@ -268,5 +271,28 @@ const metamaskPolkadotExtension = extensions.find(item => item.name === "metamas
 
 4) **Invoke metamask snap API**.
 
+dsa
 
-### Metamask snap API usage example: send Transaction
+### Metamask snap API example: send transaction
+
+```ts
+const amount = "1000000000";
+const recipient = "5DW5CXHWbM13Az7aetLQVUEviNq8WeXFQanHNPVMmzyRYKvX";
+
+// get injected extension
+const provider = await getInjectedMetamaskExtension();
+if(provider) {
+  // fetch metamask polkadot snap API
+  const api = await provider.getMetamaskSnapApi();
+
+  // send transaction
+  const txPayload = await api.generateTransactionPayload(amount, recipient);
+  const signedTx = await provider.signer.signPayload(txPayload.payload);
+  const txHash = await api.send(signedTx.signature, txPayload);
+
+  // subscribe to transaction events
+  const polkadotEventApi = await api.getEventApi();
+  // handleTransactionIncluded and handleTransactionFinalized are callbacks defined somewhare outside this code
+  polkadotEventApi.subscribeToTxStatus(txHash, handleTransactionIncluded, handleTransactionFinalized);
+}
+```
