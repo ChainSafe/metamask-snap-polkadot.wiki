@@ -4,13 +4,11 @@
 
 ## Architecture
 
-parts of solution: snap and adapter
+**TODO** define parts of solution: snap and adapter ?
 
 [[/images/metamask-polkadot-snap.png|Arhitecture overview]]
 
-**TODO** Architecture overview
-
-account generation
+**TODO** Architecture overview (maybe redundant) && account generation (describe how account is generated) ?
 
 ## API
 
@@ -63,6 +61,8 @@ account generation
   ```
 
   Adds Polkadot asset (token) to Metamask based on currently selected network and generated account.
+
+  **TODO** expand description
 
 </details>
 
@@ -137,7 +137,7 @@ account generation
   exportSeed(): Promise<string>
   ```
 
-  Returns seed used for generating account.
+  Returns seed used for generating an account.
 
   _This method will invoke Metamask prompt to confirm action_
 
@@ -147,7 +147,7 @@ account generation
 
 ### Transaction
 
-Sending transaction is a three-step process (generate payload, generate signature, send transaction). `InjectedSigner` is used to generate a signature for payload [as shown in Architecture overview](#arhitecture). For showcase of sending transaction see [example code](#metamask-snap-API-example:-send-transaction)
+Sending transaction is a three-step process (generate payload, generate signature and send transaction). `InjectedSigner` is used to generate a signature for payload [as shown in Architecture overview](#architecture). For showcase of sending transaction see [example code](#metamask-snap-API-usage-example:-send-transaction)
 
 <!--- generateTransactionPayload -->
 <details>
@@ -179,7 +179,7 @@ Sending transaction is a three-step process (generate payload, generate signatur
   send(signature: string, txPayload: TxPayload): Promise<string>
   ```
 
-  Sends transaction defined with `txPayload` and `signature`. See [example code](#metamask-snap-API-example:-send-transaction) for creating and sending transaction
+  Sends transaction defined with `txPayload` and `signature`. See [example code](#metamask-snap-API-usage-example:-send-transaction) for creating and sending transaction
 
 </details>
 
@@ -196,7 +196,7 @@ Sending transaction is a three-step process (generate payload, generate signatur
   getAllTransactions(address?: string): Promise<unknown>
   ```
 
-  Returns historic data about transactions for provided `address` or for a generated account if `address` is omitted. Data is retrieved from [Polkascan API](https://polkascan.io/).
+  Returns historic data about transactions for provided `address` or for a generated account if `address` is omitted. Data is retrieved from [Polkascan](https://polkascan.io/).
 
 </details>
 
@@ -230,13 +230,14 @@ subscribeToBalance(callback: PolkadotEventCallback): void
 
 Subscribe to balance changes for the generated account. Provided `callback` will be called on balance change with `string` argument representing new balance.
 
+
 ---
 
 ```ts
 unsubscribeFromBalance(callback: PolkadotEventCallback): void
 ```
 
-Unsubscribe specific `callback`, provided as an argument, from being invoked on balance change.
+Unsubscribe specific `callback`, provided as an argument, from listening on balance change for generated account.
 
 ---
 
@@ -244,7 +245,7 @@ Unsubscribe specific `callback`, provided as an argument, from being invoked on 
 unsubscribeAllFromBalance(): void
 ```
 
-Unsubscribe all registered callbacks listening on balance change.
+Unsubscribe all registered callbacks listening on balance change for generated account.
 
 ---
 
@@ -252,7 +253,9 @@ Unsubscribe all registered callbacks listening on balance change.
 subscribeToTxStatus(hash: HexHash, onIncluded: TxEventCallback, onFinalized?: TxEventCallback): void
 ```
 
-Subscribe callbacks to transaction statuses `inBlock` ( _onIncluded_ ) and `onFinalized` ( _onFinalized_ ). Transaction hash is provided as a hex string. The second callback for _onFinalized_ status can be omitted.
+Subscribe callbacks to transaction statuses _inBlock_ ( `onIncluded` ) and _onFinalized_ ( `onFinalized` ). Transaction hash is provided as a hex string. 
+
+The second callback for _onFinalized_ status can be omitted.
 
 ## Integration
 
@@ -262,18 +265,18 @@ To integrate _Polkadot Metamask Snap_ inside your DAPP you must:
 
 2) **Install snap** by calling `await web3Enable('my cool dapp')` from package `@polkadot/extension-dapp`
 
-3) **Fetch metamask extension**. First get all extensions by awaiting promise `web3EnablePromise` from `@polkadot/extension-dapp` package and than find `metamask-polkadot-snap` extension. Example below:
+3) **Fetch Metamask extension**. First get all extensions by awaiting promise `web3EnablePromise` from `@polkadot/extension-dapp` package and than find `metamask-polkadot-snap` extension. Example below:
 
 ```ts
 const extensions = await web3EnablePromise;
 const metamaskPolkadotExtension = extensions.find(item => item.name === "metamask-polkadot-snap")
 ```
 
-4) **Invoke metamask snap API**.
+4) **Invoke Metamask snap API**.
 
-dsa
+After fetching extension as `InjectedMetamaskExtension` ([see Arhitecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](#api) for more details.
 
-### Metamask snap API example: send transaction
+### Metamask snap API usage example: send transaction
 
 ```ts
 const amount = "1000000000";
