@@ -39,6 +39,6 @@ const metamaskPolkadotExtension = extensions.find(item => item.name === "metamas
 
 4) **Invoke Metamask Snap API**.
 
-After fetching metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Arhitecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](#metamask-snap-API) for more details.
+After fetching metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Arhitecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) for more details.
 
 It is important to note that **first step in using `MetamaskSnapApi` is setting up configuration** trought [`setConfiguration`](#metamask-snap-api) function. If configuration is not set, API will fallback to predefined configuration for **westend** network.
