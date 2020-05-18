@@ -1,3 +1,5 @@
+## Metamask Snap API
+
 <!--- setConfiguration -->
 <details>
   <summary>
