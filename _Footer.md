@@ -1,1 +1,1 @@
-[[/images/nf.jpeg|Arhitecture overview]]
+[[[/images/nf.jpeg|Node Factory]]](https://nodefactory.io/)
