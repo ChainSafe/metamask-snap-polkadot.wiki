@@ -4,11 +4,11 @@
 
 ## Architecture
 
-Metamask Polkadot snap is enabled through [metamask-polkadot-adapter](https://www.npmjs.com/package/@nodefactory/metamask-polkadot-adapter). The procedure is represented on the diagram below and described in more detail inside [integration steps](#integration).
+Metamask Polkadot snap is enabled through [metamask-polkadot-adapter](https://www.npmjs.com/package/@nodefactory/metamask-polkadot-adapter). The procedure is represented in the diagram below and described in more detail inside [integration steps](#integration).
 
 [[/images/metamask-polkadot-snap.png|Arhitecture overview]]
 
-**TODO account generation paragraph**
+Once snap is installed, a new Polkadot account is generated. Account details as _address_, _public key_, and _balance_ can be obtained through [Metamask Snap API](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation).
 
 ## Integration
 
@@ -38,6 +38,6 @@ const metamaskPolkadotExtension = await web3FromSource("metamask-polkadot-snap")
 
 4) **Invoke Metamask Snap API**.
 
-After fetching metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Arhitecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) for more details.
+After fetching metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Architecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) for more details.
 
-It is important to note that **first step in using `MetamaskSnapApi` is setting up configuration** trought [`setConfiguration`](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) function. If configuration is not set, API will fallback to predefined configuration for **westend** network.
+It is important to note that **first step in using `MetamaskSnapApi` is setting up configuration** trough [`setConfiguration`](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) function. If the configuration is not set, API will fallback to predefined configuration for **westend** network.
