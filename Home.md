@@ -30,15 +30,14 @@ To integrate _Polkadot Metamask Snap_ inside your DAPP you must:
 
 2) **Enable snap** by calling `await web3Enable('my cool dapp')` from package `@polkadot/extension-dapp`
 
-3) **Fetch Metamask extension**. First get all extensions by awaiting promise `web3EnablePromise` from `@polkadot/extension-dapp` package and than find `metamask-polkadot-snap` extension. Example below:
+3) **Fetch Metamask extension** by its name`metamask-polkadot-snap`. Invoke and await `web3FromSource` function from `@polkadot/extension-dapp` package and provide it with extension name. Example below:
 
 ```ts
-const extensions = await web3EnablePromise;
-const metamaskPolkadotExtension = extensions.find(item => item.name === "metamask-polkadot-snap")
+const metamaskPolkadotExtension = await web3FromSource("metamask-polkadot-snap");
 ```
 
 4) **Invoke Metamask Snap API**.
 
 After fetching metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Arhitecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) for more details.
 
-It is important to note that **first step in using `MetamaskSnapApi` is setting up configuration** trought [`setConfiguration`](#metamask-snap-api) function. If configuration is not set, API will fallback to predefined configuration for **westend** network.
+It is important to note that **first step in using `MetamaskSnapApi` is setting up configuration** trought [`setConfiguration`](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation) function. If configuration is not set, API will fallback to predefined configuration for **westend** network.
