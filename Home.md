@@ -1,4 +1,4 @@
-# Polkadot snap documentation
+Welcome to Polkadot snap wiki!
 
 **TODO Short description**
 
