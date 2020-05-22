@@ -59,6 +59,8 @@
 
 </details>
 
+---
+
 ### Account
 
 <!--- getPublicKey -->
@@ -193,6 +195,13 @@ Resolved `PolkadotApi` defines methods for subscribing on specific Polkadot even
 
 ---
 
+<!--- Event API -->
+<details>
+  <summary>
+    Event API
+  </summary>
+  <p> </p>
+
 ```ts
 subscribeToBalance(callback: PolkadotEventCallback): void
 ```
@@ -224,6 +233,10 @@ subscribeToTxStatus(hash: HexHash, onIncluded: TxEventCallback, onFinalized?: Tx
 Subscribe callbacks to transaction statuses _inBlock_ ( `onIncluded` ) and _onFinalized_ ( `onFinalized` ). Transaction hash is provided as a hex string. 
 
 The second callback for _onFinalized_ status can be omitted.
+
+</details>
+
+
 
 ## Metamask snap API usage examples
 
