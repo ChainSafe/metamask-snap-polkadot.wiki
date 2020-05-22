@@ -1,6 +1,8 @@
 Welcome to Polkadot snap wiki!
 
-**TODO Short description**
+Polkadot [snap (plugin)](https://github.com/MetaMask/metamask-snaps-beta/wiki) enables [Polkadot network](https://polkadot.network/) inside Metamask and by doing this providing Polkadot DAPPs easy integration with Metamask.
+
+> Wiki covers snap architecture and integration process, as detailed API documentation.
 
 ## Architecture
 
