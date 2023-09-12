@@ -2,69 +2,78 @@
 ![](https://img.shields.io/github/issues-raw/chainsafe/metamask-snap-polkadot)
 ![](https://img.shields.io/github/license/chainsafe/metamask-snap-polkadot)
 
-This project extends Metamask capabilities to include support for Polkadot,
-Kusama, and other Substrate- and FRAME-based blockchains in the Polkadot
-ecosystem.
+The Polkadot Wallet snap extends MetaMask capabilities to include support for
+Polkadot, Kusama, and other Substrate- and FRAME-based blockchains in the
+Polkadot ecosystem.
 
-> This wiki covers snap architecture, as well as integration steps and detailed
-> API documentation for dApp developers.
+> This wiki covers the Polkadot Wallet snap [architecture](#architecture),
+> [integration steps](#integration) and detailed
+> [API documentation](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation)
+> for dApp developers. There is also a
+> [usage guide](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/Example-dApp-Usage)
+> for the [example dApp](https://polkadot.snap.chainsafe.io/).
 
 ## What Are Snaps?
 
-> Snaps is a system that allows anyone to safely extend the capabilities of
-> MetaMask. A snap is a program that [Metamask runs] in an isolated environment
-> that can customize the wallet experience.
+> Snaps allow developers to safely extend the capabilities of MetaMask. A snap
+> is a program that MetaMask runs in an isolated environment that can customize
+> the wallet experience.
 >
 > For example, a snap can add new APIs to MetaMask, add support for different
 > blockchain protocols, or modify existing functionality using internal APIs.
-> Snaps is a new way to create web3 end user experiences, by modifying MetaMask
-> in ways that were impossible before.
+> Snaps are a new way to create web3 end-user experiences by modifying MetaMask
+> in ways that were impossible before 🚀
 
 Learn more about snaps from the
-[official Metamask documentation](https://docs.metamask.io/guide/snaps.html).
+[official MetaMask documentation](https://docs.metamask.io/snaps/).
 
-##### Contents  
+##### Contents
 
-* [Architecture](#architecture)  
-* [Integration](#integration)
-* [API documentation](https://github.com/NodeFactoryIo/metamask-snap-polkadot/wiki/API-Documentation)
+- [Snap Architecture](#architecture)
+- [dApp Integration](#integration)
+- [API Documentation](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation)
+- [Example dApp Usage Guide](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/Example-dApp-Usage)
 
 ## Architecture
 
-Metamask Polkadot snap is enabled through the [metamask-polkadot-adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-adapter). The procedure is represented in the diagram below and described in more detail inside [integration steps](#integration).
+The MetaMask Polkadot Wallet snap is enabled through the
+[metamask-polkadot-adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-adapter).
+The procedure is represented in the diagram below and described in more detail
+inside [integration steps](#integration).
 
 [[/images/metamask-polkadot-snap.png|Arhitecture overview]]
 
-Once the snap is installed, a new Polkadot account is generated. Account details as _address_, _public key_, and _balance_ can be obtained through [Metamask Snap API](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation). The snap can also be used to sign transactions and submit them to the network.
+Once the snap is installed, a new Polkadot account is generated. Account details
+such as _address_, _public key_, and _balance_ can be obtained through the
+Polkadot Wallet snap
+[API](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation).
+The snap can also be used to sign transactions and submit them to the network.
 
 ## Integration
 
-### Prerequisites
+Follow these steps to add support for the Polkadot Wallet snap to your dApp.
 
-- Add the [metamask-polkadot-adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-adapter) package to your project.
+### Steps
+
+1. Add the
+   [metamask-polkadot-adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-adapter)
+   package to your project.
 
 `npm i @chainsafe/metamask-polkadot-adapter`
 
-- [_Optional_] Add [types for the adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-types) to your project in case you will interact with snap specific API.
+2. [_Optional_] Add
+   [types for the adapter](https://www.npmjs.com/package/@chainsafe/metamask-polkadot-types)
+   to your project in case you will interact with snap specific API.
 
 `npm i @chainsafe/metamask-polkadot-types`
 
----
+3. **Enable the Polkadot Wallet snap** by calling `enablePolkadotSnap` from the
+   `@chainsafe/metamask-polkadot-adapter` package.
 
-To integrate _Polkadot Metamask Snap_ inside your dApp you must:
-
-1) **Inject snap as web3 provider** by calling `injectMetamaskPolkadotSnapProvider()` from the `@chainsafe/metamask-polkadot-adapter` package. This will list snap inside `window.injectedWeb3["metamask-polkadot-snap"]`
-
-2) **Enable snap** by calling `await web3Enable('my cool dapp')` from package `@polkadot/extension-dapp`
-
-3) **Fetch Metamask extension** by its name`metamask-polkadot-snap`. Invoke and await `web3FromSource` function from `@polkadot/extension-dapp` package and provide it with extension name. Example below:
-
-```ts
-const metamaskPolkadotExtension = await web3FromSource("metamask-polkadot-snap");
-```
-
-4) **Invoke Metamask Snap API**.
-
-After fetching Metamask snap provider, you can use it as `InjectedMetamaskExtension` ([see Architecture overview for details](#architecture)), API can be obtained by invoking `getMetamaskSnapApi` function. See [API documentation](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation) for more details.
-
-It is important to note that **the first step in using `MetamaskSnapApi` is setting up configuration** through the [`setConfiguration`](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation) function. If the configuration is not set, the API will fallback to the predefined configuration for the **Westend** network.
+Refer to the
+[source code](https://github.com/ChainSafe/metamask-snap-polkadot/tree/master/packages/example)
+of the example dApp (in particular, the
+[`MetaMaskConnector` container](https://github.com/ChainSafe/metamask-snap-polkadot/blob/master/packages/example/src/containers/MetaMaskConnector/MetaMaskConnector.tsx)
+and the
+[`metamask` service](https://github.com/ChainSafe/metamask-snap-polkadot/blob/master/packages/example/src/services/metamask.ts))
+for more details.
