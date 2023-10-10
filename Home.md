@@ -23,9 +23,6 @@ ecosystem.
 Learn more about snaps from the
 [official Metamask documentation](https://docs.metamask.io/guide/snaps.html).
 
-**As of 2022-10-01, snaps are only supported in
-[Metamask's developer build, Flask](https://metamask.io/flask/).**
-
 ##### Contents  
 
 * [Architecture](#architecture)  
