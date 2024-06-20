@@ -33,6 +33,7 @@ Learn more about snaps from the
 - [dApp Integration](#integration)
 - [API Documentation](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/API-Documentation)
 - [Example dApp Usage Guide](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/Example-dApp-Usage)
+- [Exporting Snap Account](https://github.com/ChainSafe/metamask-snap-polkadot/wiki/Exporting-Snap-Account)
 
 ## Architecture
 
